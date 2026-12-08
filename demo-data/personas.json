@@ -1,0 +1,11 @@
+{
+  "_about": "Fictional demo cast. Every screenshot and recording uses one of these accounts on the demo build. None of them are real people.",
+  "seed": 4207,
+  "personas": [
+    { "handle": "maya.dreams", "name": "Maya", "sign": "Pisces", "goal": "Remember more dreams", "style": "Vivid, lucid now and then", "days_of_history": 60 },
+    { "handle": "theo.nightshift", "name": "Theo", "sign": "Capricorn", "goal": "Sleep better between night shifts", "style": "Short, practical notes", "days_of_history": 45 },
+    { "handle": "ines.paints", "name": "Inès", "sign": "Libra", "goal": "Find ideas for paintings", "style": "Long and colourful", "days_of_history": 90 },
+    { "handle": "sam.recurring", "name": "Sam", "sign": "Virgo", "goal": "Understand one recurring dream", "style": "The same house, again and again", "days_of_history": 75 },
+    { "handle": "ravi.voice", "name": "Ravi", "sign": "Sagittarius", "goal": "Capture by voice before work", "style": "Spoken, half asleep", "days_of_history": 30 }
+  ]
+}

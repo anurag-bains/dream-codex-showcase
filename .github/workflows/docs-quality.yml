@@ -1,0 +1,44 @@
+name: Docs quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Markdown lint
+        uses: DavidAnson/markdownlint-cli2-action@v25
+        with:
+          globs: "**/*.md"
+
+      - name: Link check
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --exclude-path demo-data --exclude "linkedin\\.com" "**/*.md"
+          fail: true
+
+      - name: Image size budget (1.5 MB)
+        run: |
+          big=$(find assets -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.webp' -o -name '*.svg' \) -size +1536k)
+          if [ -n "$big" ]; then echo "Over budget:"; echo "$big"; exit 1; fi
+
+      - name: No code files
+        run: |
+          found=$(git ls-files | grep -E '\.(ts|tsx|js|jsx|mjs|swift|kt|py|sql|map)$|(^|/)\.env|lock(file)?(\.json|\.yaml)?$' || true)
+          if [ -n "$found" ]; then echo "Code or lock files are not allowed:"; echo "$found"; exit 1; fi
+
+      - name: Mermaid renders
+        run: |
+          npm i -g @mermaid-js/mermaid-cli@12
+          echo '{"args":["--no-sandbox"]}' > /tmp/pp.json
+          for f in README.md docs/*.md; do
+            npx mmdc -p /tmp/pp.json -i "$f" -o "/tmp/$(basename "$f" .md)-out.md" >/dev/null
+          done

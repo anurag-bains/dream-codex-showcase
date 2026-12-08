@@ -1,0 +1,41 @@
+{
+  "_about": "Synthetic rows that match the public data model in docs/data-model.md.",
+  "dreams": [
+    {
+      "id": "6f1d2c1e-0000-4000-8000-000000000001",
+      "owner": "maya.dreams",
+      "updated_at": "2026-03-14T06:12:00Z",
+      "data": {
+        "title": "Flying over a glass city",
+        "text": "I was flying over a city made entirely of glass. Every tower caught the sunrise.",
+        "mood": "joyful", "rating": 5, "lucid": true,
+        "tags": ["flying", "city"],
+        "sleep": { "quality": 4, "hours": 7.5, "vividness": 5, "energy": 4 }
+      }
+    },
+    {
+      "id": "6f1d2c1e-0000-4000-8000-000000000002",
+      "owner": "maya.dreams",
+      "updated_at": "2026-03-13T04:49:00Z",
+      "data": {
+        "title": "The endless library",
+        "text": "Corridors of books that rearranged themselves whenever I looked away.",
+        "mood": "confused", "rating": 4, "lucid": false,
+        "tags": ["library", "maze"],
+        "sleep": { "quality": 4, "hours": 7.5, "vividness": 4, "energy": 3 }
+      }
+    },
+    {
+      "id": "6f1d2c1e-0000-4000-8000-000000000003",
+      "owner": "sam.recurring",
+      "updated_at": "2026-03-12T05:20:00Z",
+      "data": {
+        "title": "Back in the old kitchen",
+        "text": "The same kitchen again, but the back door opened onto a beach this time.",
+        "mood": "peaceful", "rating": 3, "lucid": false, "recurring": true,
+        "tags": ["house", "sea"],
+        "sleep": { "quality": 3, "hours": 6, "vividness": 3, "energy": 3 }
+      }
+    }
+  ]
+}
